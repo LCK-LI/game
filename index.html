@@ -949,8 +949,14 @@ body.lang-en .dock .card .nm{font-size:calc(9.8px*var(--fs,1));letter-spacing:0;
   .bagPanel.all .bpGrid{max-height:calc(100vh - 180px);padding:3px;}
 }
 
-/* 隐藏宿主/外部可能叠加的 AI 生成标识 */
-[class*="ai-generat"],[class*="aiGenerat"],[id*="ai-generat"],[class*="aigc"],[class*="watermark"]{display:none!important;}
+/* 隐藏宿主/外部可能叠加的 AI 生成标识、角标和水印（游戏自身不使用这些类名） */
+[class*="ai-generat" i],[class*="aigenerat" i],[id*="ai-generat" i],[id*="aigenerat" i],
+[class*="aigc" i],[id*="aigc" i],[class*="watermark" i],[id*="watermark" i],
+[class*="ai-badge" i],[class*="ai-label" i],[class*="ai-mark" i],[class*="ai-watermark" i],
+[class*="doubao-ai" i],[id*="doubao-ai" i],[class*="doubao-watermark" i],[id*="doubao-watermark" i],
+[data-ai-badge],[data-aigc]{display:none!important;}
+/* 宿主若用 body/html 伪元素叠加“豆包AI生成”水印，这里直接清掉（游戏自身不使用伪元素） */
+html::before,html::after,html body::before,html body::after{content:none!important;display:none!important;}
 /* ---------- 每日任务（任务列表框架，内容待添加） ---------- */
 .homeWeeklySide{
   position:absolute;left:14px;top:calc(50% + 97px);transform:translateY(-50%);z-index:70;
@@ -998,6 +1004,8 @@ body.lang-en .dock .card .nm{font-size:calc(9.8px*var(--fs,1));letter-spacing:0;
 .dailyAttr.jungle{color:#2e7d32;background:#e8f5e9;}
 .dailyAttr.undead{color:#5f6870;background:#eef1f4;}
 .dailyAttr.leech{color:#5b2a86;background:#f2e9f8;}
+.dailyAttr.multi{color:#4d3e7a;background:#eeeaf7;}
+.dailyAttr.random{color:#5a4f8a;background:#efeaf8;}
 .dailyItemSide{flex:none;display:flex;align-items:center;gap:8px;}
 .dailyStatus{font-size:calc(12px*var(--fs,1));font-weight:900;border-radius:8px;padding:3px 8px;background:#ece2cc;color:#7a6c58;white-space:nowrap;}
 .dailyStatus.done{background:#e1f1df;color:#2f6a3c;}
@@ -1156,7 +1164,7 @@ body.lang-en .dock .card .nm{font-size:calc(9.8px*var(--fs,1));letter-spacing:0;
         <li><span class="k">结算</span>：打赢弹出「继续 / 返回」，打输弹出「重来 / 返回」。</li>
         <li><span class="k">战功</span>：只有赢才发——普通 +40、困难 +70，另加击杀奖励（每杀 1 个 +2，巨人/大僵尸 +4）。输了整局零战功，击杀也不补。僵尸局击杀当场结算，每守住一晚再 +8。</li>
         <li><span class="k">出兵</span>：底部兵栏点一下就按价格扣钱出兵，人口上限 50（法师占 2、巨人/投石巨人占 3）。</li>
-        <li><span class="k">难度</span>：主页「开始战斗」下面可选「普通 / 困难」。普通模式敌方每秒白拿 2~3 金币、维持 4 个矿工；困难模式每秒 10 金币、维持 6 个矿工，而且开局就带 90 金币、2 个矿工，敌方水晶半血时的援军会在原基础上再多 3 个剑士和 2 个矛士（我方开局只有 45 金币，只够买 1 个矿工），AI 出兵更快、兵力上限再多 4 个。敌方金币和兵力不再显示在顶栏。敌方也会回城：水晶掉到 32% 以下、或者前排被压崩时，会全员缩回城墙、补一批城堡弓手（最多 10 个），守 6~10 秒再出击，两次回城之间至少隔 18 秒。</li>
+        <li><span class="k">难度</span>：主页「开始战斗」下面可选「普通 / 困难」。普通模式敌方每秒白拿 2~3 金币、维持 4 个矿工；困难模式每秒 10 金币、维持 6 个矿工，而且开局就带 90 金币、2 个矿工，敌方水晶半血时的援军会在原基础上再多 3 个剑士和 2 个矛士（我方开局只有 45 金币，只够买 1 个矿工），敌方出兵更快、兵力上限再多 4 个。敌方金币和兵力不再显示在顶栏。敌方也会回城：水晶掉到 32% 以下、或者前排被压崩时，会全员缩回城墙、补一批城堡弓手（最多 10 个），守 6~10 秒再出击，两次回城之间至少隔 18 秒。</li>
         <li><span class="k">进攻 / 防守 / 回城</span>：进攻是全军压上；防守是退回水晶前一段距离死守；回城是全军回城（矿工、召来的僵尸也一起回），部队收进水晶后面并补充城堡弓箭手。</li>
         <li><span class="k">扳手</span>：打开召唤面板，可免费召唤任意兵种（我方或敌方），不计人口，用来试机制。</li>
         <li><span class="k">问号</span>：开发者模式下出现在战斗画面左上角。打开的召唤面板只列技能专属兵种（黄金矛士、黄金弓箭手、僵尸首领、石巨人、熔岩巨人、军医）和 3 个 Boss（银甲、金甲、金权），每行同样有 +1 / 加5 / 加10，可召唤我方或敌方，免费且不计人口。</li>
@@ -7054,7 +7062,7 @@ function updateHud(){
     var dwEa = dwZh ? ('敌 ' + dwAlive) : ('Enemy ' + dwAlive);
     if(eA && hudCache.dw2 !== dwEa){ hudCache.dw2 = dwEa; eA.textContent = dwEa; }
     if(foeHudEl){
-      var dwAttr = dailyAttrText(dw.task, dwZh);
+      var dwAttr = dailyAttrText(dw.task, dwZh, dw.attrs);
       foeHudEl.title = dwZh ? ('波次进度 / 当前敌军' + (dwAttr ? ' · 属性：' + dwAttr : '')) : ('Wave progress / enemies alive' + (dwAttr ? ' · Attribute: ' + dwAttr : ''));
     }
   }else{
@@ -9644,14 +9652,16 @@ function wkBuildRules(id){
   }
   return R;
 }
-/* ---------- 每日任务：001–045（列表 + 可玩关卡） ---------- */
+/* ---------- 每日任务：001–090（列表 + 可玩关卡） ---------- */
 /* 任务数据结构：
    - id：三位编号；mode：'siege' 攻城（摧毁敌方水晶）/ 'defend' 守城（守住全部波次）
    - comp：敌方单波配置 [兵种 type, 数量]；waves：波数；total：总兵力（= 单波人数 × 波数）
-   - attrs：可选，本关敌方四属性（lava 熔岩 / jungle 丛林 / undead 不死 / leech 嗜血）
-   - waveComps：可选，不同波次使用不同配置（如 045 全兵种轮换）
+   - attrs：可选，本关敌方属性（lava 熔岩 / jungle 丛林 / undead 不死 / leech 嗜血），支持 2 个属性叠加
+   - randomAttrs：可选，进入/重玩本关时随机抽 N 个不同属性（080、090 为随机 2 属性）
+   - waveComps：可选，不同波次使用不同配置（如 045/080/090 全兵种轮换）
+   - compLabel / compLabelEn：可选，列表/提示/结算里显示的配置简称
    - mech / mechEn：关卡标题 / 特殊机制文案 */
-/* 045 全兵种混合：11 个战斗兵种每波出场 10 个，5 波轮流少带 1 个（投石巨人→巨人→法师→火把兵→炸弹人），合计 50 人。 */
+/* 045/080 全兵种混合（10 人/波）：11 个战斗兵种每波出场 10 个，5 波轮流少带 1 个（投石巨人→巨人→法师→火把兵→炸弹人），合计 50 人。 */
 var DAILY_ALL_TYPES = ['sword','spear','shieldman','archer','javelin','crossbow','bomber','torch','mage','giant','rockgiant'];
 function dailyFullMixWaves(){
   var out = [];
@@ -9666,6 +9676,20 @@ function dailyFullMixWaves(){
   return out;
 }
 var DAILY_FULL_MIX_WAVES = dailyFullMixWaves();
+/* 090 全兵种混合（6 波共 65 人）：第 1 波 10 人（少带投石巨人），后 5 波全兵种 11 人，10 + 11×5 = 65。 */
+function dailyFullMix65Waves(){
+  var out = [];
+  for(var w=0;w<6;w++){
+    var comp = [];
+    for(var i=0;i<DAILY_ALL_TYPES.length;i++){
+      if(w === 0 && i === DAILY_ALL_TYPES.length - 1) continue;
+      comp.push([DAILY_ALL_TYPES[i], 1]);
+    }
+    out.push(comp);
+  }
+  return out;
+}
+var DAILY_FULL_MIX_65_WAVES = dailyFullMix65Waves();
 var DAILY_TASKS = [
   {id:'001', mode:'siege',  comp:[['sword',5]],                         waves:3, total:15, mech:'标准推进',       mechEn:'Standard push'},
   {id:'002', mode:'defend', comp:[['sword',5]],                         waves:4, total:20, mech:'守住4波',        mechEn:'Hold 4 waves'},
@@ -9713,7 +9737,58 @@ var DAILY_TASKS = [
   {id:'044', mode:'siege',  comp:[['bomber',6]],                        waves:3, total:18, attrs:['leech'],  mech:'嗜血狂袭',   mechEn:'Bloodthirsty raid'},
   {id:'045', mode:'defend', comp:DAILY_FULL_MIX_WAVES[0], waveComps:DAILY_FULL_MIX_WAVES,
     compLabel:'全兵种混合（10 人/波）', compLabelEn:'All-unit mix (10 per wave)',
-    waves:5, total:50, attrs:['lava'], mech:'全兵种混合', mechEn:'All-unit mix'}
+    waves:5, total:50, attrs:['lava'], mech:'全兵种混合', mechEn:'All-unit mix'},
+  {id:'046', mode:'siege',  comp:[['sword',7]],                         waves:4, total:28, attrs:['lava'],   mech:'熔岩攻势',   mechEn:'Lava assault'},
+  {id:'047', mode:'defend', comp:[['archer',8]],                        waves:4, total:32, attrs:['lava'],   mech:'熔岩攻势',   mechEn:'Lava assault'},
+  {id:'048', mode:'siege',  comp:[['spear',6],['sword',6]],             waves:4, total:48, attrs:['lava'],   mech:'熔岩攻势',   mechEn:'Lava assault'},
+  {id:'049', mode:'defend', comp:[['shieldman',5]],                     waves:4, total:20, attrs:['jungle'], mech:'丛林军团',   mechEn:'Jungle legion'},
+  {id:'050', mode:'siege',  comp:[['crossbow',7]],                      waves:3, total:21, attrs:['jungle'], mech:'丛林军团',   mechEn:'Jungle legion'},
+  {id:'051', mode:'defend', comp:[['javelin',8]],                       waves:4, total:32, attrs:['jungle'], mech:'丛林军团',   mechEn:'Jungle legion'},
+  {id:'052', mode:'siege',  comp:[['bomber',7]],                        waves:3, total:21, attrs:['undead'], mech:'不死军团',   mechEn:'Undead legion'},
+  {id:'053', mode:'defend', comp:[['sword',9]],                         waves:4, total:36, attrs:['undead'], mech:'不死军团',   mechEn:'Undead legion'},
+  {id:'054', mode:'siege',  comp:[['shieldman',5],['archer',5]],        waves:4, total:40, attrs:['undead'], mech:'不死军团',   mechEn:'Undead legion'},
+  {id:'055', mode:'defend', comp:[['spear',8]],                         waves:4, total:32, attrs:['leech'],  mech:'嗜血狂袭',   mechEn:'Bloodthirsty raid'},
+  {id:'056', mode:'siege',  comp:[['sword',7],['bomber',5]],            waves:4, total:48, attrs:['leech'],  mech:'嗜血狂袭',   mechEn:'Bloodthirsty raid'},
+  {id:'057', mode:'defend', comp:[['crossbow',8]],                      waves:4, total:32, attrs:['leech'],  mech:'嗜血狂袭',   mechEn:'Bloodthirsty raid'},
+  {id:'058', mode:'siege',  comp:[['archer',9]],                        waves:3, total:27, attrs:['lava'],   mech:'熔岩攻势',   mechEn:'Lava assault'},
+  {id:'059', mode:'defend', comp:[['javelin',7],['spear',5]],           waves:4, total:48, attrs:['jungle'], mech:'丛林军团',   mechEn:'Jungle legion'},
+  {id:'060', mode:'siege',  comp:[['shieldman',7]],                     waves:4, total:28, attrs:['lava'],   mech:'熔岩攻势',   mechEn:'Lava assault'},
+  {id:'061', mode:'defend', comp:[['sword',6],['bomber',5]],            waves:4, total:44, attrs:['undead'], mech:'不死军团',   mechEn:'Undead legion'},
+  {id:'062', mode:'siege',  comp:[['crossbow',6],['shieldman',4]],      waves:4, total:40, attrs:['undead'], mech:'不死军团',   mechEn:'Undead legion'},
+  {id:'063', mode:'defend', comp:[['spear',5],['archer',6]],            waves:4, total:44, attrs:['jungle'], mech:'丛林军团',   mechEn:'Jungle legion'},
+  {id:'064', mode:'siege',  comp:[['bomber',7]],                        waves:4, total:28, attrs:['leech'],  mech:'嗜血狂袭',   mechEn:'Bloodthirsty raid'},
+  {id:'065', mode:'defend', comp:[['sword',1],['spear',1],['shieldman',1],['archer',1],['javelin',1],['crossbow',1],['bomber',1],['torch',1],['mage',1],['giant',1],['rockgiant',1]],
+    compLabel:'全兵种混合（11 人/波）', compLabelEn:'All-unit mix (11 per wave)',
+    waves:5, total:55, attrs:['lava'], mech:'全兵种混合', mechEn:'All-unit mix'},
+  {id:'066', mode:'siege',  comp:[['sword',6]],                         waves:4, total:24, attrs:['lava','leech'],       mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'067', mode:'defend', comp:[['archer',6]],                        waves:4, total:24, attrs:['lava','undead'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'068', mode:'siege',  comp:[['spear',5]],                         waves:4, total:20, attrs:['jungle','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'069', mode:'defend', comp:[['shieldman',5]],                     waves:4, total:20, attrs:['undead','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'070', mode:'siege',  comp:[['crossbow',5]],                      waves:4, total:20, attrs:['lava','jungle'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'071', mode:'defend', comp:[['bomber',5]],                        waves:4, total:20, attrs:['undead','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'072', mode:'siege',  comp:[['javelin',5]],                       waves:4, total:20, attrs:['jungle','undead'],    mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'073', mode:'defend', comp:[['sword',5],['shieldman',4]],         waves:4, total:36, attrs:['lava','undead'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'074', mode:'siege',  comp:[['archer',5],['spear',4]],            waves:4, total:36, attrs:['jungle','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'075', mode:'defend', comp:[['bomber',5],['crossbow',4]],         waves:4, total:36, attrs:['lava','leech'],       mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'076', mode:'siege',  comp:[['shieldman',5],['javelin',4]],       waves:4, total:36, attrs:['undead','jungle'],    mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'077', mode:'defend', comp:[['spear',6],['archer',4]],            waves:4, total:40, attrs:['lava','jungle'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'078', mode:'siege',  comp:[['crossbow',5],['bomber',4]],         waves:4, total:36, attrs:['lava','undead'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'079', mode:'defend', comp:[['sword',6],['archer',5]],            waves:4, total:44, attrs:['leech','undead'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'080', mode:'siege',  comp:DAILY_FULL_MIX_WAVES[0], waveComps:DAILY_FULL_MIX_WAVES,
+    compLabel:'全兵种混合（10 人/波）', compLabelEn:'All-unit mix (10 per wave)',
+    waves:5, total:50, randomAttrs:2, mech:'随机双属性', mechEn:'Random dual attributes'},
+  {id:'081', mode:'siege',  comp:[['sword',8]],                         waves:5, total:40, attrs:['lava','leech'],       mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'082', mode:'defend', comp:[['archer',8]],                        waves:5, total:40, attrs:['lava','undead'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'083', mode:'siege',  comp:[['spear',7]],                         waves:5, total:35, attrs:['jungle','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'084', mode:'defend', comp:[['shieldman',7]],                     waves:5, total:35, attrs:['undead','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'085', mode:'siege',  comp:[['crossbow',7]],                      waves:5, total:35, attrs:['lava','jungle'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'086', mode:'defend', comp:[['bomber',7]],                        waves:5, total:35, attrs:['undead','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'087', mode:'siege',  comp:[['javelin',7]],                       waves:5, total:35, attrs:['jungle','undead'],    mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'088', mode:'defend', comp:[['sword',6],['shieldman',5]],         waves:5, total:55, attrs:['lava','undead'],      mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'089', mode:'siege',  comp:[['archer',6],['spear',5]],            waves:5, total:55, attrs:['jungle','leech'],     mech:'双属性混编',     mechEn:'Dual-attribute mix'},
+  {id:'090', mode:'defend', comp:DAILY_FULL_MIX_65_WAVES[0], waveComps:DAILY_FULL_MIX_65_WAVES,
+    compLabel:'全兵种混合（10~11 人/波）', compLabelEn:'All-unit mix (10–11 per wave)',
+    waves:6, total:65, randomAttrs:2, mech:'随机双属性', mechEn:'Random dual attributes'}
 ];
 var DAILY_KEY = 'sww_daily_v1';          // 以 sww_ 开头，清空存档时会被一起移除
 var DAILY = {done:{}};
@@ -9744,16 +9819,33 @@ function dailyUnitName(type, zh){
   return zh ? nm : (DICT_EN[nm] || nm);
 }
 function dailyCompText(task, zh){
-  if(task && task.waveComps && task.waveComps.length){
-    return zh ? (task.compLabel || '全兵种混合') : (task.compLabelEn || 'All-unit mix');
+  if(task && task.compLabel){
+    return zh ? task.compLabel : (task.compLabelEn || task.compLabel);
   }
   var parts = [];
   for(var i=0;i<task.comp.length;i++) parts.push(dailyUnitName(task.comp[i][0], zh) + '×' + task.comp[i][1]);
   return parts.join(' + ');
 }
-/* 本关敌方属性名（无属性返回空字符串）。 */
-function dailyAttrText(task, zh){
-  var list = parseEnemyAttrs(task && task.attrs);
+/* 从四种敌方属性里随机抽 n 个不同属性（按 熔岩→丛林→不死→嗜血 顺序输出，便于显示）。 */
+var DAILY_ATTR_IDS = ['lava','jungle','undead','leech'];
+function dailyPickRandomAttrs(n){
+  var pool = DAILY_ATTR_IDS.slice(), out = [];
+  n = Math.min(n || 2, pool.length);
+  while(out.length < n && pool.length){
+    var idx = Math.floor(Math.random() * pool.length);
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  out.sort(function(a,b){ return DAILY_ATTR_IDS.indexOf(a) - DAILY_ATTR_IDS.indexOf(b); });
+  return out;
+}
+/* 本关敌方属性名（无属性返回空字符串）。
+   attrsOverride 用于随机属性任务显示本局实际抽到的属性；列表里未开战时不传，显示「随机2属性」。 */
+function dailyAttrText(task, zh, attrsOverride){
+  var list;
+  if(attrsOverride && attrsOverride.length) list = parseEnemyAttrs(attrsOverride);
+  else if(task && task.randomAttrs > 0){
+    return zh ? ('随机' + task.randomAttrs + '属性') : ('Random ' + task.randomAttrs + ' attributes');
+  }else list = parseEnemyAttrs(task && task.attrs);
   if(!list.length) return '';
   var parts = [];
   for(var i=0;i<list.length;i++) parts.push(zh ? ENEMY_ATTRS[list[i]].name : ENEMY_ATTRS[list[i]].nameEn);
@@ -9774,7 +9866,7 @@ function dailyClose(){
   var el = document.getElementById('daily');
   if(el) el.classList.remove('show');
 }
-/* 渲染 001–045 的每日任务列表：显示编号、方式、单波配置、属性、波数、总兵力与完成状态。 */
+/* 渲染 001–090 的每日任务列表：显示编号、方式、单波配置、属性（单/双/随机）、波数、总兵力与完成状态。 */
 function dailyRender(){
   var inner = document.getElementById('dailyInner');
   if(!inner) return;
@@ -9795,7 +9887,9 @@ function dailyRender(){
       var title = zh ? d.mech : (d.mechEn || d.mech);
       var attrNames = dailyAttrText(d, zh), attrHtml = '';
       if(attrNames){
-        attrHtml = ' · <span class="dailyAttr ' + parseEnemyAttrs(d.attrs).join(' ') + '">'
+        var dAttrs = parseEnemyAttrs(d.attrs);
+        var dAttrCls = (d.randomAttrs > 0) ? 'random' : (dAttrs.length > 1 ? 'multi' : (dAttrs[0] || ''));
+        attrHtml = ' · <span class="dailyAttr ' + dAttrCls + '">'
           + (zh ? '属性：' : 'Attribute: ') + attrNames + '</span>';
       }
       var desc = zh
@@ -9831,9 +9925,12 @@ function dailyRender(){
     });
   }
 }
-/* 每日任务规则：不改变敌我基础数值，只关闭常规敌方经济/AI，由波次脚本接管敌方兵力。 */
-function dailyBuildRules(task){
-  return {daily:true, noCrystal:(task.mode === 'defend'), eAttrs:(task.attrs || [])};
+/* 每日任务规则：不改变敌我基础数值，只关闭常规敌方经济/AI，由波次脚本接管敌方兵力。
+   attrsOverride 为已抽好的属性（随机属性关）；不传时固定属性任务用 task.attrs，随机关现场抽。 */
+function dailyBuildRules(task, attrsOverride){
+  var attrs = (attrsOverride && attrsOverride.length) ? attrsOverride
+    : ((task && task.randomAttrs > 0) ? dailyPickRandomAttrs(task.randomAttrs) : parseEnemyAttrs(task && task.attrs));
+  return {daily:true, noCrystal:(task.mode === 'defend'), eAttrs:attrs};
 }
 /* 设置顶部提示条为本关目标。 */
 function dailyHint(task){
@@ -9841,7 +9938,8 @@ function dailyHint(task){
   if(!hEl || !task) return;
   var zh = (SET.lang !== 'en');
   var mode = dailyModeLabel(task.mode, zh);
-  var attr = dailyAttrText(task, zh);
+  var battleAttrs = (task.randomAttrs > 0 && dailyBattle && dailyBattle.task === task) ? dailyBattle.attrs : null;
+  var attr = dailyAttrText(task, zh, battleAttrs);
   var comp = dailyCompText(task, zh) + (attr ? (zh ? ' · 属性：' + attr : ' · Attribute: ' + attr) : '');
   var obj = (task.mode === 'defend')
     ? (zh ? '守住全部波次，别让水晶被打爆' : 'Hold every wave and protect your crystal')
@@ -9856,7 +9954,9 @@ function dailyHint(task){
 function dailyStart(id){
   var task = dailyTaskById(id);
   if(!task) return;
-  dailyBattle = {task:task, rules:dailyBuildRules(task)};
+  // 随机属性关：每次从列表进入时随机抽 2 个不同属性，重玩同一关保留本局抽到的属性
+  var attrs = (task.randomAttrs > 0) ? dailyPickRandomAttrs(task.randomAttrs) : parseEnemyAttrs(task.attrs);
+  dailyBattle = {task:task, attrs:attrs, rules:dailyBuildRules(task, attrs)};
   weeklyBattle = null;
   campActive = 0;
   dailyClose();
@@ -9913,7 +10013,7 @@ function dailyBattleInit(){
   G.aidP = false;
   G.aidE = false;
   G.daily = {
-    id:task.id, task:task, mode:task.mode, waves:task.waves, comp:dailyWaveComp(task, 0),
+    id:task.id, task:task, mode:task.mode, waves:task.waves, attrs:parseEnemyAttrs(R.eAttrs), comp:dailyWaveComp(task, 0),
     waveIdx:0,
     timer:(task.mode === 'defend' ? DAILY_FIRST_DELAY_DEFEND : DAILY_FIRST_DELAY_SIEGE),
     gap:(task.mode === 'defend' ? DAILY_GAP_DEFEND : DAILY_GAP_SIEGE),
@@ -9989,9 +10089,10 @@ function dailyBattleEnd(result){
   tEl.style.color = win ? '#2f6fed' : '#d9472b';
   var mech = zh ? t.mech : (t.mechEn || t.mech);
   var comp = dailyCompText(t, zh);
-  var attr = dailyAttrText(t, zh);
+  var activeAttrs = (w.attrs && w.attrs.length) ? w.attrs : ((dailyBattle && dailyBattle.task === t) ? dailyBattle.attrs : null);
+  var attr = dailyAttrText(t, zh, activeAttrs);
   var attrSeg = attr ? (zh ? ' · 属性：' + attr : ' · Attribute: ' + attr) : '';
-  var compLine = t.waveComps ? comp : (comp + (zh ? ' × ' + t.waves + ' 波' : ' × ' + t.waves + ' waves'));
+  var compLine = t.compLabel ? comp : (comp + (zh ? ' × ' + t.waves + ' 波' : ' × ' + t.waves + ' waves'));
   var how = win
     ? (w.mode === 'defend' ? (zh ? '守住全部波次' : 'Held all waves') : (zh ? '摧毁敌方水晶' : 'Enemy crystal destroyed'))
     : (zh ? '我方水晶被打爆' : 'Your crystal was destroyed');
@@ -11177,7 +11278,7 @@ var GUIDE_EN = [
   '<span class="k">Result</span>: a win shows Continue / Back, a loss shows Restart / Back.',
   '<span class="k">Merit</span>: only a win pays — +40 normal, +70 hard, plus kills (+2 each, +4 for a giant or big zombie). Lose and the whole run pays nothing, kills included. In Endless mode kills pay on the spot and each night survived gives +8.',
   '<span class="k">Recruiting</span>: tap a card in the bottom bar to spend gold. Population cap 50 (mage 2, giant / rock giant 3).',
-  '<span class="k">Difficulty</span>: pick Normal / Hard under Start battle. Normal hands the enemy 2–3 gold per second and 4 miners; Hard gives 10 gold per second, 6 miners, 90 starting gold and 2 miners, and their half-crystal reinforcements add 3 swordsmen and 2 spearmen (you start with 45 gold, one miner). Their AI recruits faster with 4 more population. Enemy gold and population are hidden from the top bar. The enemy also recalls: below 32% crystal HP or when the front collapses, everyone falls back behind the wall and castle archers refill (up to 10), they hold 6–10 s, then push out again, with at least 18 s between recalls.',
+  '<span class="k">Difficulty</span>: pick Normal / Hard under Start battle. Normal hands the enemy 2–3 gold per second and 4 miners; Hard gives 10 gold per second, 6 miners, 90 starting gold and 2 miners, and their half-crystal reinforcements add 3 swordsmen and 2 spearmen (you start with 45 gold, one miner). They recruit faster with 4 more population. Enemy gold and population are hidden from the top bar. The enemy also recalls: below 32% crystal HP or when the front collapses, everyone falls back behind the wall and castle archers refill (up to 10), they hold 6–10 s, then push out again, with at least 18 s between recalls.',
   '<span class="k">Attack / Defend / Recall</span>: Attack pushes everything forward; Defend holds a line in front of your crystal; Recall brings the whole army home (miners and summoned zombies too), tucks it behind the crystal and refills the castle archers.',
   '<span class="k">Wrench</span>: opens a summon panel where any unit (yours or theirs) spawns free and ignores population — switch on Developer mode in Settings first.',
   '<span class="k">Question mark</span>: appears at the top left of the battlefield in Developer mode. Its summon panel lists only skill-exclusive units (Golden Spearman, Golden Archer, Zombie Chief, Stone Giant, Lava Giant, Medic) plus the 3 bosses (Silver Armor, Gold Armor, Golden Scepter), each row with +1 / +5 / +10; spawns for either side are free and take no population.',
@@ -11901,21 +12002,142 @@ applyDevMode();
 applyLang();
 syncZDev();
 setInterval(function(){ if(SET.lang === 'en') applyLang(); }, 800);
-/* 去掉外部/宿主可能叠加的“AI生成”字样（游戏自身文案不含这些字样） */
+/* 彻底删除宿主/外部可能叠加的 AI 标识与“AI生成”“豆包AI生成”角标（游戏自身界面已不含 AI 字样）。
+   做法：同时按“文字（含分片 span 拼成的 AI生成）+ class/id/aria-label/title/alt/src”识别，
+   命中后直接 remove() 整个角标容器；MutationObserver 即时处理后注入的节点，并递归处理
+   Shadow DOM 与同源 iframe；每 400ms 兜底扫一遍，避免宿主重插或改样式后残留。 */
 (function(){
-  var pat = /^(AI\s*生成|AI\s*生成内容|内容由\s*AI\s*生成|由\s*AI\s*生成|本[页内]容.*AI.*生成)/;
-  function sweep(){
-    var list = document.querySelectorAll('body > *, body > * > *, [class*="ai-"],[class*="generat"],[id*="ai-"],[id*="generat"]');
+  var AI_TEXT_RE = /(?:^|豆包\s*)AI\s*$|AI\s*生成|AIGC|内容由\s*(?:豆包\s*)?AI|本(?:页|页面|内容)?[面容]?.*?AI\s*生成|由\s*(?:豆包\s*)?AI\s*生成|AI\s*(?:创作|制作|合成|绘制|绘图)|人工智能生成|Generated\s+by\s+AI|AI[\s-]*generated|Made\s+with\s+AI|豆包\s*AI/i;
+  var AI_ATTR_TOKEN = /^(?:ai|aigc)$/i;
+  var AI_ATTR_RE = /(?:^|[\s_-])(?:ai|aigc)(?:Badge|Label|Mark|Tag|Watermark|Logo|Icon|Stamp)?(?:$|[\s_-])|ai[-_ ]?(?:badge|label|mark|watermark|logo|icon|stamp)|generated[-_ ]?by[-_ ]?ai|ai[-_ ]?generated/i;
+  var SKIP = {HTML:1,BODY:1,HEAD:1,SCRIPT:1,STYLE:1,LINK:1,META:1,TITLE:1};
+  var pending = false;
+
+  function norm(t){ return (t || '').replace(/\s+/g, ''); }
+
+  // class / id / 自定义标签名 是否命中 AI 角标特征（按分隔符切 token，避免误伤 daily 等）
+  function attrIsAI(v){
+    if(!v) return false;
+    v = String(v);
+    if(v.length > 160) return false;
+    if(/(?:ai生成|aigc|generated\s*by\s*ai|ai[\s-]*generated)/i.test(v)) return true;
+    var tokens = v.split(/[\s_-]+/);
+    for(var i=0;i<tokens.length;i++){
+      if(!tokens[i]) continue;
+      if(AI_ATTR_TOKEN.test(tokens[i])) return true;
+      if(/^(?:ai|aigc)(?:Badge|Label|Mark|Tag|Watermark|Logo|Icon|Stamp)$/i.test(tokens[i])) return true;
+    }
+    return AI_ATTR_RE.test(v);
+  }
+
+  function elIsBadge(el){
+    if(!el || el.nodeType !== 1) return false;
+    var tag = el.tagName;
+    if(SKIP[tag]) return false;
+    // 自身属性 / 标签名
+    if(attrIsAI(el.id) || attrIsAI(el.className && String(el.className)) || attrIsAI(tag)) return true;
+    var attrs = ['aria-label','title','alt','data-testid','data-ai-badge','data-aigc'];
+    for(var a=0;a<attrs.length;a++){
+      var av = el.getAttribute(attrs[a]);
+      if(av && (attrIsAI(av) || AI_TEXT_RE.test(av.replace(/\s+/g,' ').trim()))) return true;
+    }
+    // 小图标 src 文件名里的 ai/aigc 标识（data: 内嵌图跳过，防止误判）
+    var src = el.getAttribute('src');
+    if(src && src.length < 300 && !/^data:/i.test(src) && /(?:^|[\/_.-])(?:ai|aigc)[\/_.-]?(?:badge|label|mark|watermark|logo)?(?:[\/_.-]|$)|ai[-_]?generated|generated[-_]?by[-_]?ai/i.test(src)) return true;
+    // 文字角标：限制短文本，避免把包含 AI 字样的正文误删
+    var tx = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if(tx && tx.length <= 32 && AI_TEXT_RE.test(tx.replace(/\s+/g,' '))) return true;
+    return false;
+  }
+
+  // 找到文字/属性命中的角标后，向上合并到最外层的“短文本角标容器”，一次删干净（含拆分 span、图标+文字）
+  function topBadge(el){
+    var best = el, p = el.parentElement;
+    while(p && !SKIP[p.tagName]){
+      var ptx = (p.textContent || '').replace(/\s+/g, ' ').trim();
+      if(ptx.length > 32) break;
+      var hit = elIsBadge(p);
+      if(!hit && ptx && AI_TEXT_RE.test(ptx)) hit = true;
+      if(!hit) break;
+      best = p; p = p.parentElement;
+    }
+    return best;
+  }
+
+  function removeBadge(el){
+    if(!el || el.nodeType !== 1) return false;
+    var tag = el.tagName;
+    if(SKIP[tag]) return false;
+    var target = topBadge(el);
+    if(target && target.parentNode){
+      target.parentNode.removeChild(target);
+      return true;
+    }
+    return false;
+  }
+
+  function scanRoot(root, depth){
+    if(!root || depth > 6 || !root.querySelectorAll) return 0;
+    var removed = 0;
+    var list;
+    try{ list = root.querySelectorAll('*'); }catch(e){ return 0; }
+    // 先递归 Shadow DOM / 同源 iframe
     for(var i=0;i<list.length;i++){
       var el = list[i];
-      if(!el || el === document.body) continue;
-      if(el.children && el.children.length) continue;
-      var tx = (el.textContent || '').replace(/\s+/g, '');
-      if(tx && tx.length <= 24 && pat.test(tx)){ el.style.setProperty('display','none','important'); }
+      if(el.shadowRoot){
+        var r = scanRoot(el.shadowRoot, depth + 1);
+        removed += r;
+        if(r > 0 && el.shadowRoot.childElementCount === 0 && !(el.textContent || '').trim() && !SKIP[el.tagName] && el.parentNode){
+          el.parentNode.removeChild(el);
+        }
+      }
+      if(el.tagName === 'IFRAME'){
+        try{
+          var idoc = el.contentDocument;
+          if(idoc){
+            var ir = scanRoot(idoc, depth + 1);
+            removed += ir;
+            // 同源 iframe 里只有 AI 角标：清掉角标后整个空 iframe 也一起删掉
+            if(ir > 0 && idoc.body && !(idoc.body.textContent || '').trim() && idoc.body.childElementCount === 0 && el.parentNode){
+              el.parentNode.removeChild(el); removed++;
+            }
+          }
+        }catch(e){}
+      }
     }
+    // 再逐个命中删除；已在上面被删掉的后代节点会被跳过
+    list = root.querySelectorAll('*');
+    for(var j=0;j<list.length;j++){
+      var node = list[j];
+      if(!node.parentNode) continue; // 已随父容器删除
+      if(elIsBadge(node)){
+        if(removeBadge(node)) removed++;
+      }
+    }
+    return removed;
   }
-  sweep();
-  setInterval(sweep, 1000);
+
+  function flush(){
+    pending = false;
+    try{ scanRoot(document, 0); }catch(e){}
+  }
+  function schedule(){
+    if(pending) return;
+    pending = true;
+    setTimeout(flush, 30);
+  }
+
+  flush();
+  // 后注入的角标立即清掉（微任务/下一帧前），不再等 1 秒
+  try{
+    var mo = new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        if(muts[i].addedNodes && muts[i].addedNodes.length){ schedule(); break; }
+      }
+    });
+    mo.observe(document.documentElement, {childList:true, subtree:true});
+  }catch(e){}
+  setInterval(flush, 400);
 })();
 
 
